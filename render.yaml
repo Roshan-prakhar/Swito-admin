@@ -1,0 +1,15 @@
+services:
+  # Admin Panel - React App
+  - type: web
+    name: foodies-admin
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.simple
+    healthCheckPath: /
+    
+    # Environment variables
+    envVars:
+      - key: VITE_API_URL
+        value: https://foodies-api.onrender.com/api
+      - key: NODE_ENV
+        value: production
